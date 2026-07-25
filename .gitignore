@@ -1,0 +1,6 @@
+logs/
+*.log
+*.zip
+__pycache__/
+*.pyc
+GitHub_Publicacao_Log.txt

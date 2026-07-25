@@ -1,0 +1,46 @@
+body {
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.redirect-card {
+  width: min(100%, 440px);
+  padding: 2rem;
+  text-align: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.redirect-card h1 {
+  margin-bottom: 0.7rem;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.redirect-card p {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.redirect-card .button {
+  width: 100%;
+  margin-top: 0.8rem;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 1.25rem;
+  border: 5px solid #dce6df;
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.85s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

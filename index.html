@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gerenciador de QR Dinâmicos</title>
+  <script src="route.js"></script>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">QR DINÂMICO</p>
+      <h1>Gerenciador de QR Codes</h1>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="new-qr-button" class="button hidden" type="button">+ Criar novo QR</button>
+      <button id="logout-button" class="button button-secondary hidden" type="button">Sair</button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section id="mode-banner" class="banner warning hidden"></section>
+
+    <section id="login-section" class="panel narrow">
+      <h2>Entrar no painel</h2>
+      <p class="muted">Use o usuário criado em Authentication → Users no Supabase.</p>
+
+      <form id="login-form" class="form-stack">
+        <label>
+          E-mail
+          <input id="login-email" type="email" autocomplete="username" required>
+        </label>
+
+        <label>
+          Senha
+          <input id="login-password" type="password" autocomplete="current-password" required>
+        </label>
+
+        <button class="button" type="submit">Entrar</button>
+        <p id="login-feedback" class="feedback" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="dashboard-section" class="hidden">
+      <section class="overview-grid">
+        <article class="overview-card">
+          <strong id="total-qrs">0</strong>
+          <span>QR Codes cadastrados</span>
+        </article>
+        <article class="overview-card">
+          <strong id="active-qrs">0</strong>
+          <span>QR Codes ativos</span>
+        </article>
+        <article class="overview-card">
+          <strong id="inactive-qrs">0</strong>
+          <span>QR Codes desativados</span>
+        </article>
+      </section>
+
+      <section class="manager-grid">
+        <aside class="panel catalog-panel">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">MEUS QRS</p>
+              <h2>Lista</h2>
+            </div>
+            <button id="reload-list-button" class="icon-button" type="button" title="Atualizar lista" aria-label="Atualizar lista">↻</button>
+          </div>
+
+          <label class="search-label">
+            Pesquisar
+            <input id="qr-search" type="search" placeholder="Nome ou identificador">
+          </label>
+
+          <div id="qr-list" class="qr-list" aria-live="polite"></div>
+        </aside>
+
+        <div class="workspace">
+          <section class="panel editor-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">CONFIGURAÇÃO</p>
+                <h2 id="editor-title">Editar QR</h2>
+              </div>
+              <span id="save-status" class="status-pill">Não salvo</span>
+            </div>
+
+            <form id="qr-form" class="form-stack">
+              <label>
+                Nome para identificar
+                <input id="label" type="text" maxlength="80" placeholder="Ex.: Cardápio da loja" required>
+              </label>
+
+              <label>
+                Identificador fixo do QR
+                <input id="slug" type="text" maxlength="60" placeholder="Ex.: cardapio" required>
+                <small id="slug-help">Use letras minúsculas, números e hífen. Depois de criado, esse identificador fica bloqueado para não quebrar o QR impresso.</small>
+              </label>
+
+              <label>
+                Tipo de destino
+                <select id="destination-type">
+                  <option value="whatsapp">WhatsApp</option>
+                  <option value="url">Outro link</option>
+                </select>
+              </label>
+
+              <div id="whatsapp-fields" class="form-stack">
+                <label>
+                  Número do WhatsApp
+                  <input id="phone" type="tel" inputmode="numeric" placeholder="11947406124">
+                  <small>Digite com DDD. O código 55 é adicionado automaticamente quando necessário.</small>
+                </label>
+
+                <label>
+                  Mensagem automática
+                  <textarea id="message" rows="4" placeholder="Olá! Vim pelo QR Code."></textarea>
+                </label>
+              </div>
+
+              <div id="url-fields" class="form-stack hidden">
+                <label>
+                  Link de destino
+                  <input id="custom-url" type="url" placeholder="https://exemplo.com.br">
+                </label>
+              </div>
+
+              <label class="switch-row">
+                <input id="active" type="checkbox" checked>
+                <span>QR ativo</span>
+              </label>
+
+              <div class="form-actions">
+                <button id="save-button" class="button" type="submit">Salvar</button>
+                <button id="cancel-create-button" class="button button-secondary hidden" type="button">Cancelar</button>
+                <button id="delete-button" class="button button-danger" type="button">Excluir QR</button>
+              </div>
+
+              <p id="form-feedback" class="feedback" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <aside class="panel preview-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">IMAGEM FIXA</p>
+                <h2>QR para imprimir</h2>
+              </div>
+              <span id="preview-slug" class="slug-badge">principal</span>
+            </div>
+
+            <p class="muted">O endereço abaixo é permanente. Você poderá alterar apenas o destino interno pelo painel.</p>
+
+            <label>
+              Endereço público do QR
+              <input id="public-url" type="url" readonly>
+            </label>
+
+            <div id="qr-code" class="qr-box" aria-label="Prévia do QR Code"></div>
+
+            <div class="button-row">
+              <button id="refresh-qr" class="button button-secondary" type="button">Atualizar imagem</button>
+              <button id="download-qr" class="button" type="button">Baixar PNG</button>
+              <button id="copy-link" class="button button-secondary" type="button">Copiar endereço</button>
+              <button id="open-link" class="button button-secondary" type="button">Testar QR</button>
+            </div>
+
+            <p id="qr-feedback" class="feedback" aria-live="polite"></p>
+          </aside>
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="utils.js"></script>
+  <script src="qrcode.min.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
