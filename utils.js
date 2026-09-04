@@ -209,7 +209,9 @@ window.QRUtils = (() => {
       } catch {
         details = await response.text();
       }
-      throw new Error(details || `Erro HTTP ${response.status}`);
+      const error = new Error(details || `Erro HTTP ${response.status}`);
+      error.status = response.status;
+      throw error;
     }
 
     if (response.status === 204) {

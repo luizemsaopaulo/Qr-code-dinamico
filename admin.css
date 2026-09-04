@@ -278,7 +278,8 @@
 }
 
 .qr-box img,
-.qr-box canvas {
+.qr-box canvas,
+.qr-box svg {
   max-width: 100%;
   height: auto !important;
 }
@@ -300,6 +301,44 @@
   flex: 1 1 145px;
 }
 
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(3px);
+}
+
+.modal-card {
+  width: min(100%, 460px);
+  padding: 1.35rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.28);
+}
+
+.modal-card h2 {
+  margin-bottom: 0.55rem;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.7rem;
+}
+
+.modal-actions .button {
+  min-width: 150px;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
 
 @media (max-width: 1080px) {
   .manager-grid {
@@ -327,6 +366,14 @@
 }
 
 @media (max-width: 580px) {
+  .modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .modal-actions .button {
+    width: 100%;
+  }
+
   .topbar {
     align-items: flex-start;
     position: static;

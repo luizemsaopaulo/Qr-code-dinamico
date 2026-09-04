@@ -177,6 +177,28 @@
     </section>
   </main>
 
+  <div id="delete-password-modal" class="modal-backdrop hidden" aria-hidden="true">
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="delete-password-title">
+      <p class="eyebrow">EXCLUSÃO PROTEGIDA</p>
+      <h2 id="delete-password-title">Confirmar exclusão do QR</h2>
+      <p id="delete-password-description" class="muted">Digite a senha de exclusão para continuar.</p>
+
+      <form id="delete-password-form" class="form-stack">
+        <label>
+          Senha de exclusão
+          <input id="delete-password-input" type="password" inputmode="numeric" autocomplete="off" maxlength="32" required>
+        </label>
+
+        <p id="delete-password-feedback" class="feedback" aria-live="polite"></p>
+
+        <div class="modal-actions">
+          <button id="delete-password-cancel" class="button button-secondary" type="button">Cancelar</button>
+          <button id="delete-password-confirm" class="button button-danger" type="submit">Excluir definitivamente</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
   <script src="config.js"></script>
   <script src="utils.js"></script>
   <script src="qrcode.min.js"></script>
